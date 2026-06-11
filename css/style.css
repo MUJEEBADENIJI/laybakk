@@ -1,0 +1,346 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#050505;
+    color:#fff;
+}
+.light-beam{
+    position:absolute;
+
+    width:1800px;
+    height:4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(217,170,52,.9),
+            transparent
+        );
+
+    transform:rotate(-35deg);
+
+    top:50%;
+    left:-450px;
+
+    opacity:.45;
+
+    filter:blur(4px);
+
+    z-index:2;
+}
+/* ===========================
+HERO
+=========================== */
+
+.hero{
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.45),
+            rgba(0,0,0,.50)
+        ),
+        url("../assets/laybak-mark.png");
+
+    background-size:1200px;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+
+/* GOLD LIGHT */
+
+.hero::before{
+content:"";
+
+
+position:absolute;
+inset:0;
+
+background-image:
+    radial-gradient(
+        rgba(217,170,52,.15) 1px,
+        transparent 1px
+    );
+
+background-size:120px 120px;
+
+opacity:.08;
+
+z-index:1;
+
+
+}
+
+.hero::after{
+content:"";
+
+position:absolute;
+
+width:800px;
+height:800px;
+
+left:-350px;
+bottom:-350px;
+
+border-radius:50%;
+
+background:
+    radial-gradient(
+        circle,
+        rgba(217,170,52,.22),
+        transparent 70%
+    );
+
+filter:blur(120px);
+
+z-index:1;
+
+
+}
+
+
+
+@keyframes goldMove{
+    0%{transform:translateX(-40%);}
+    100%{transform:translateX(40%);}
+}
+
+/* ===========================
+BACKGROUND LOGO
+=========================== */
+
+.bg-logo{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    pointer-events:none;
+}
+
+.bg-logo img{
+    width:1200px;
+    max-width:none;
+    opacity:.04;
+    filter:blur(2px);
+    transform:rotate(-10deg);
+}
+
+/* ===========================
+CONTENT
+=========================== */
+
+.hero-content{
+    position:relative;
+    z-index:5;
+    text-align:center;
+    max-width:900px;
+}
+
+/* ===========================
+LOGO
+=========================== */
+
+.logo-wrapper{
+    margin-bottom:30px;
+}
+
+.brand-logo{
+    width:90px;
+    opacity:.9;
+}
+
+/* ===========================
+TITLE
+=========================== */
+
+.hero-title{
+    font-size:7rem;
+    font-weight:900;
+    line-height:.9;
+    color:#d9aa34;
+    letter-spacing:4px;
+    margin:40px auto 25px;
+    text-transform:uppercase;
+}
+
+.hero-title span{
+    display:block;
+}
+
+/* ===========================
+TAGLINE
+=========================== */
+
+.tagline{
+    color:#8a8a8a;
+    font-size:.85rem;
+    letter-spacing:5px;
+    margin-bottom:25px;
+}
+
+.tagline span{
+    color:#d9aa34;
+    margin:0 10px;
+}
+
+/* ===========================
+DIVIDER
+=========================== */
+
+.glow-divider{
+    width:100px;
+    height:2px;
+    margin:0 auto 40px;
+    background:#d9aa34;
+    box-shadow:0 0 15px #d9aa34, 0 0 30px #d9aa34;
+}
+
+/* ===========================
+COUNTDOWN
+=========================== */
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+}
+
+.time-box{
+    width:110px;
+    height:120px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:rgba(255,255,255,.03);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    transition:.3s;
+}
+
+.time-box:hover{
+    transform:translateY(-5px);
+    border-color:rgba(218,170,52,.4);
+}
+
+.time-box h2{
+    font-size:3rem;
+    font-weight:800;
+    color:#fff;
+    margin-bottom:5px;
+}
+
+.time-box span{
+    font-size:.75rem;
+    color:#8a8a8a;
+    letter-spacing:3px;
+}
+
+/* ===========================
+FORM
+=========================== */
+
+.waitlist-form{
+    max-width:650px;
+    margin:0 auto;
+}
+
+.email-input{
+    width:100%;
+    height:65px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:0 25px;
+    color:#fff;
+    outline:none;
+    margin-bottom:18px;
+}
+
+.email-input::placeholder{
+    color:#666;
+}
+
+.email-input:focus{
+    border-color:rgba(218,170,52,.5);
+}
+
+/* ===========================
+BUTTON
+=========================== */
+
+.waitlist-btn{
+    width:100%;
+    height:70px;
+    border:none;
+    border-radius:18px;
+    background:#d9aa34;
+    color:#000;
+    font-weight:800;
+    letter-spacing:5px;
+    transition:.3s;
+}
+
+.waitlist-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 25px rgba(218,170,52,.5);
+}
+
+/* ===========================
+FOOTER
+=========================== */
+
+.hero-footer{
+    margin-top:80px;
+    color:#5f5f5f;
+    font-size:.85rem;
+    letter-spacing:4px;
+}
+
+/* ===========================
+RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+    .hero-title{
+        font-size:4rem;
+    }
+
+    .tagline{
+        letter-spacing:2px;
+        font-size:.7rem;
+    }
+
+    .time-box{
+        width:85px;
+        height:95px;
+    }
+
+    .time-box h2{
+        font-size:2rem;
+    }
+
+    .waitlist-btn{
+        letter-spacing:3px;
+        font-size:.85rem;
+    }
+
+    .bg-logo img{
+        width:700px;
+    }
+}
